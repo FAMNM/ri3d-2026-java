@@ -28,11 +28,11 @@ public class RobotContainer {
     private double MaxAngularRate = RotationsPerSecond.of(0.75).in(RadiansPerSecond); // 3/4 of a rotation per second max angular velocity
 
     /* Setting up bindings for necessary control of the swerve drive platform */
-    private final SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric()
+    public final SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric()
             .withDeadband(MaxSpeed * 0.1).withRotationalDeadband(MaxAngularRate * 0.1) // Add a 10% deadband
             .withDriveRequestType(DriveRequestType.OpenLoopVoltage); // Use open-loop control for drive motors
     private final SwerveRequest.SwerveDriveBrake brake = new SwerveRequest.SwerveDriveBrake();
-    private final SwerveRequest.PointWheelsAt point = new SwerveRequest.PointWheelsAt();
+    public final SwerveRequest.PointWheelsAt point = new SwerveRequest.PointWheelsAt();
 
     private final Telemetry logger = new Telemetry(MaxSpeed);
 
@@ -40,9 +40,9 @@ public class RobotContainer {
     private final CommandXboxController opController = new CommandXboxController(1);
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
-    private final IntakeSubsystem intake = new IntakeSubsystem();
-    private final ShooterSubsystem shooter = new ShooterSubsystem();
-    private final ClimbSubsystem climber = new ClimbSubsystem();
+    // public final IntakeSubsystem intake = new IntakeSubsystem();
+    // public final ShooterSubsystem shooter = new ShooterSubsystem();
+    // public final ClimbSubsystem climber = new ClimbSubsystem();
 
     public RobotContainer() {
         configureBindings();
@@ -77,16 +77,17 @@ public class RobotContainer {
 
         drivetrain.registerTelemetry(logger::telemeterize);
 
-        opController.leftTrigger().whileTrue(new InstantCommand(() -> intake.intake()))
-                                  .onFalse(new InstantCommand(() -> intake.stopIntake()));
+    //     opController.leftTrigger().whileTrue(new InstantCommand(() -> intake.intake()))
+    //                               .onFalse(new InstantCommand(() -> intake.stopIntake()));
 
-        opController.leftBumper().onTrue(new InstantCommand(() -> intake.setExt(intakeState.IN)));
+    //     opController.leftBumper().onTrue(new InstantCommand(() -> intake.setExt(intakeState.IN)));
 
-        opController.rightTrigger().whileTrue(new InstantCommand(() -> shooter.shoot()))
-                                   .onFalse(new InstantCommand(() -> shooter.endShoot()));
+    //     opController.rightTrigger().whileTrue(new InstantCommand(() -> shooter.shoot()))
+    //                                .onFalse(new InstantCommand(() -> shooter.endShoot()));
 
-        joystick.leftBumper().onTrue(new InstantCommand(() -> climber.extendClimber()));
-        joystick.rightBumper().onTrue(new InstantCommand(() -> climber.retractClimber()));
+    //     joystick.leftBumper().onTrue(new InstantCommand(() -> climber.extendClimber()));
+    //     joystick.rightBumper().onTrue(new InstantCommand(() -> climber.retractClimber()));
+    
     }
 
     public Command getAutonomousCommand() {
