@@ -12,10 +12,15 @@ import com.ctre.phoenix6.swerve.SwerveRequest;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 
 import frc.robot.RobotContainer;
+import frc.robot.Subsystems.ClimbSubsystem;
+import frc.robot.Subsystems.IntakeSubsystem;
+import frc.robot.Subsystems.ShooterSubsystem;
+import frc.robot.Subsystems.IntakeSubsystem.intakeState;
 import frc.robot.Subsystems.Swerve.*;
 
 public class RobotContainer {
@@ -32,8 +37,12 @@ public class RobotContainer {
     private final Telemetry logger = new Telemetry(MaxSpeed);
 
     private final CommandXboxController joystick = new CommandXboxController(0);
+    private final CommandXboxController opController = new CommandXboxController(1);
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
+    private final IntakeSubsystem intake = new IntakeSubsystem();
+    private final ShooterSubsystem shooter = new ShooterSubsystem();
+    private final ClimbSubsystem climber = new ClimbSubsystem();
 
     public RobotContainer() {
         configureBindings();
@@ -67,6 +76,17 @@ public class RobotContainer {
         joystick.leftBumper().onTrue(drivetrain.runOnce(() -> drivetrain.seedFieldCentric()));
 
         drivetrain.registerTelemetry(logger::telemeterize);
+
+        opController.leftTrigger().whileTrue(new InstantCommand(() -> intake.intake()))
+                                  .onFalse(new InstantCommand(() -> intake.stopIntake()));
+
+        opController.leftBumper().onTrue(new InstantCommand(() -> intake.setExt(intakeState.IN)));
+
+        opController.rightTrigger().whileTrue(new InstantCommand(() -> shooter.shoot()))
+                                   .onFalse(new InstantCommand(() -> shooter.endShoot()));
+
+        joystick.leftBumper().onTrue(new InstantCommand(() -> climber.extendClimber()));
+        joystick.rightBumper().onTrue(new InstantCommand(() -> climber.retractClimber()));
     }
 
     public Command getAutonomousCommand() {
