@@ -5,12 +5,12 @@
 package frc.robot.Subsystems;
 
 import com.ctre.phoenix6.configs.Slot0Configs;
+import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.MotorArrangementValue;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.config.ClosedLoopConfig;
-import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
@@ -18,11 +18,15 @@ import frc.robot.Constants;
 public class ShooterSubsystem extends SubsystemBase {
   SparkMax indexMotor;
   TalonFX shootMotor;
+  TalonFX followShootMotor;
   VelocityVoltage request = new VelocityVoltage(0).withSlot(0);
 
   public ShooterSubsystem() {
     indexMotor = new SparkMax(Constants.indexMotor, MotorType.kBrushless);
     shootMotor = new TalonFX(Constants.shootMotor);
+    followShootMotor = new TalonFX(Constants.followShootMotor);
+
+    followShootMotor.setControl(new Follower(Constants.shootMotor, true));
 
     Slot0Configs configs = new Slot0Configs();
     configs.kS = 0.1;
