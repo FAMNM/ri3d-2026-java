@@ -22,11 +22,11 @@ public class ShooterSubsystem extends SubsystemBase {
   VelocityVoltage request = new VelocityVoltage(0).withSlot(0);
 
   public ShooterSubsystem() {
-    indexMotor = new SparkMax(Constants.indexMotor, MotorType.kBrushless);
-    shootMotor = new TalonFX(Constants.shootMotor);
+    indexMotor = new SparkMax(Constants.indexMotorID, MotorType.kBrushless);
+    shootMotor = new TalonFX(Constants.shootMotorID);
     followShootMotor = new TalonFX(Constants.followShootMotor);
 
-    followShootMotor.setControl(new Follower(Constants.shootMotor, true));
+    followShootMotor.setControl(new Follower(Constants.shootMotorID, true));
 
     Slot0Configs configs = new Slot0Configs();
     configs.kS = 0.1;

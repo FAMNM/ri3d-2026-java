@@ -20,7 +20,6 @@ import frc.robot.RobotContainer;
 import frc.robot.Subsystems.ClimbSubsystem;
 import frc.robot.Subsystems.IntakeSubsystem;
 import frc.robot.Subsystems.ShooterSubsystem;
-import frc.robot.Subsystems.IntakeSubsystem.intakeState;
 import frc.robot.Subsystems.Swerve.*;
 
 public class RobotContainer {
@@ -79,8 +78,6 @@ public class RobotContainer {
 
         opController.leftTrigger().whileTrue(new InstantCommand(() -> intake.intake()))
                                   .onFalse(new InstantCommand(() -> intake.stopIntake()));
-
-        opController.leftBumper().onTrue(new InstantCommand(() -> intake.setExt(intakeState.IN)));
 
         opController.rightTrigger().whileTrue(new InstantCommand(() -> shooter.shoot()))
                                    .onFalse(new InstantCommand(() -> shooter.endShoot()));

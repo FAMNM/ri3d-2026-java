@@ -21,7 +21,7 @@ public class ClimbSubsystem extends SubsystemBase {
   SparkMax climbMotor;
   SparkClosedLoopController controller;
   public ClimbSubsystem() {
-    climbMotor = new SparkMax(Constants.climbMotor, MotorType.kBrushless);
+    climbMotor = new SparkMax(Constants.climbMotorID, MotorType.kBrushless);
 
     SparkMaxConfig motorConfig = new SparkMaxConfig();
     motorConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
@@ -44,3 +44,4 @@ public class ClimbSubsystem extends SubsystemBase {
     // This method will be called once per scheduler run
   }
 }
+

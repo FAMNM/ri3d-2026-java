@@ -4,6 +4,7 @@
 
 package frc.robot.Subsystems;
 
+import com.ctre.phoenix.motorcontrol.can.WPI_VictorSPX;
 import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkMax;
@@ -18,59 +19,21 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
 public class IntakeSubsystem extends SubsystemBase {
-  SparkMax extMotor;
   SparkMax intMotor;
-  SparkClosedLoopController controller;
-
-  //Unnecessary enum
-  public enum intakeState {
-    IN,
-    OUT
-  };
-
-  intakeState currState = intakeState.IN;
 
   public IntakeSubsystem() {
-    extMotor = new SparkMax(Constants.extMotorID, MotorType.kBrushless);
     intMotor = new SparkMax(Constants.intMotorID, MotorType.kBrushless);
-
-    SparkMaxConfig motorConfig = new SparkMaxConfig();
-    motorConfig.closedLoop
-      .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-      .p(0.3).i(0).d(3)
-      .outputRange(-1, 1);
-      extMotor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
-
-    controller = extMotor.getClosedLoopController();
   }
 
   public void intake(){
-    if(currState == intakeState.IN){
-      setExt(intakeState.OUT);
-    }else{
-      intMotor.set(Constants.intakeSpeed);
-    }
+    intMotor.set(Constants.intakeSpeed);
   }
 
   public void stopIntake(){
     intMotor.set(0);
   }
 
-  public void setExt(intakeState state){
-    switch(state){
-      case IN:
-        controller.setReference(Constants.intakeInEncoder, ControlType.kPosition, ClosedLoopSlot.kSlot0);
-        currState = intakeState.IN;
-        break;
-      case OUT:
-        controller.setReference(Constants.intakeOutEncoder, ControlType.kPosition, ClosedLoopSlot.kSlot0);
-        currState = intakeState.OUT;
-        break;
-    }
-  }
-
   @Override
   public void periodic() {
-    // This method will be called once per scheduler run
   }
 }
